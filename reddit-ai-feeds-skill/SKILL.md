@@ -7,76 +7,42 @@ description: "Fetch latest/hot posts from 24 AI subreddits (LocalLLaMA, ClaudeAI
 
 Fetch and summarize posts from top AI-related subreddits via RSS feeds with Chinese translations.
 
+## 触发条件（满足任一即可）
+
+- 用户说“Reddit AI 新闻” / “看看 Reddit 上 AI 动态” / “刷刷 Reddit AI 板块”
+- 用户提到 `r/LocalLLaMA`、`r/ClaudeAI`、`r/OpenAI`、`r/ChatGPT`、`r/DeepSeek` 等 AI 子版块
+- 用户问“AI 圈最近有什么新鲜事 / 热门讨论”
+
 ## Quick Start
 
+在当前 Skill 目录（`scripts/fetch_reddit.py`）下运行：
+
 ```bash
-cd ~/.claude/skills/reddit-ai-feeds-skill
 python3 scripts/fetch_reddit.py --limit 10
+python3 scripts/fetch_reddit.py --subreddits LocalLLaMA,ClaudeAI --limit 5
+python3 scripts/fetch_reddit.py --sort new --subreddits OpenAI,ChatGPT --limit 5
 ```
 
 ## Options
 
 | Flag | Default | Description |
-|------|---------|-------------|
-| `--limit` | 5 | Posts per subreddit |
+| :--- | :--- | :--- |
+| `--limit` | `5` | Posts per subreddit |
 | `--subreddits` | (all 24) | Comma-separated list |
-| `--sort` | hot | Sort: hot, new, top, rising |
-| `--total` | 20 | Max total posts |
-
-## Examples
-
-```bash
-# Default: hot posts from all AI subs
-cd ~/.claude/skills/reddit-ai-feeds-skill
-python3 scripts/fetch_reddit.py --limit 10
-
-# Specific subreddits only
-cd ~/.claude/skills/reddit-ai-feeds-skill
-python3 scripts/fetch_reddit.py --subreddits LocalLLaMA,ClaudeAI --limit 5
-
-# New posts from specific subs
-cd ~/.claude/skills/reddit-ai-feeds-skill
-python3 scripts/fetch_reddit.py --sort new --subreddits OpenAI,ChatGPT --limit 5
-```
+| `--sort` | `hot` | Sort: `hot`, `new`, `top`, `rising` |
+| `--total` | `20` | Max total posts |
 
 ## Default Subreddits (24 communities)
 
-**Core LLM:** LocalLLaMA, ollama
+- **Core LLM**: `LocalLLaMA`, `ollama`
+- **Major AI Providers**: `Anthropic`, `ClaudeAI`, `ClaudeCode`, `OpenAI`, `ChatGPT`, `DeepSeek`, `GeminiAI`, `google_antigravity`, `kimi`
+- **AI Coding Tools**: `cursor`, `kiroIDE`
+- **OpenClaw Ecosystem**: `openclaw`, `clawdbot`, `moltbot`
+- **Other AI Tools**: `notebooklm`, `LangChain`, `nanobanana`
+- **Research & General**: `MachineLearning`, `singularity`
 
-**Major AI Providers:** Anthropic, ClaudeAI, ClaudeCode, OpenAI, ChatGPT, DeepSeek, GeminiAI, google_antigravity, kimi
-
-**AI Coding Tools:** cursor, kiroIDE
-
-**OpenClaw Ecosystem:** openclaw, clawdbot, moltbot
-
-**Other AI Tools:** notebooklm, LangChain, nanobanana
-
-**Research & General:** MachineLearning, singularity
+详细版块清单见 [SUBREDDITS.md](references/SUBREDDITS.md)。
 
 ## Output Format
 
-```
-📊 共 10 条 Reddit AI 相关帖子
-
-============================================================
-【1】Llama 3.2 released - 1B and 3B models now available
-   💡 关键词: release=发布, model=模型
-   📍 🦙 本地大模型社区 · 2小时前
-   📝 新版本/产品发布公告
-   🔗 https://reddit.com/r/LocalLLaMA/comments/...
-```
-
-Each result includes:
-- English title
-- Chinese title translation
-- Key AI terms with Chinese translations
-- Subreddit description in Chinese
-- Post summary type
-- Time ago
-- Direct Reddit link
-
-## Advanced
-
-- **Custom search**: See [SEARCH.md](references/SEARCH.md)
-- **Subreddit details**: See [SUBREDDITS.md](references/SUBREDDITS.md)
-- **Output customization**: See [OUTPUT.md](references/OUTPUT.md)
+每条结果包含：英文标题 + 中文翻译、AI 关键词中英对照、Subreddit 中文说明、帖子类型摘要、发布时间、Reddit 直达链接。
