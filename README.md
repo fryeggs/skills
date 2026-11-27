@@ -9,11 +9,12 @@ MacBook 自定义 Agent Skills 主仓库。Codex 是共享技能的主来源，C
 | `repo-mastery` | 目标功能驱动，边学仓库边实现功能 | “学习这个项目并增加 X 功能” |
 | `github-suite` | 搜索、分析、比较、跟踪、评估 GitHub 项目 | 开源选型、项目调研 |
 | `reddit-ai-feeds-skill` | 聚合 Reddit AI 社区动态并生成中文摘要 | AI 新闻和趋势 |
-| `web-content-learner` | 下载媒体、提取字幕、Whisper 转写 | 视频/音频内容学习 |
 | `claude-code-dispatch` | 向 Claude Code 分发任务 | Claude-only 后台执行 |
 | `claude-code-hooks` | Claude Code 完成通知 | Claude-only 回调 |
 
 `github-suite` 包含 `github-finder`、`github-analyzer`、`github-comparator`、`github-tracker` 和 `github-valuator`。
+
+> `web-content-learner` 已迁移到 `~/.codex/skills/web-content-learner/` 作为唯一主线，本仓库不再维护旧副本。
 
 ## Repo Mastery
 
@@ -42,7 +43,7 @@ ln -s /Users/qingshan/.codex/skills/<name> /Users/qingshan/.agents/skills/<name>
 - 稳定浏览器 DOM 自动化保留 Browser/Chrome + `node_repl`。
 - 不支持的视觉桌面操作使用 Computer Use。
 - `claude-hud` 是启用中的 Claude-only 状态栏插件，不属于本仓库技能。
-- 普通网页研究使用现有浏览器/网页工具；`web-content-learner` 仅处理媒体下载、字幕和转写。
+- 普通网页研究使用现有浏览器/网页工具；内容学习统一使用 `~/.codex/skills/web-content-learner/` 主线。
 
 ## 验证
 
