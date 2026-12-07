@@ -52,6 +52,10 @@ python3 -m unittest discover -s tests -v
 python3 /Users/qingshan/.codex/skills/.system/skill-creator/scripts/quick_validate.py repo-mastery
 ```
 
+## 近期变更记录
+
+- **2026-11-27**：完整归档 `reddit-ai-feeds-skill` 可运行脚本与参考文档；完成 `web-content-learner` 迁出至 `~/.codex/skills/web-content-learner/`。
+
 ## License
 
 MIT
