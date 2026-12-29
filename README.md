@@ -6,13 +6,10 @@ MacBook 自定义 Agent Skills 主仓库。Codex 是共享技能的主来源，C
 
 | Skill | 作用 | 典型场景 |
 |---|---|---|
+| `guoxue-extractor` | 紫微/八字/六爻/易经/倪师等术数书高保真四层无损提取、GPU识图、PDF与Qdrant建库 | “国学提炼法”书籍提取 |
 | `repo-mastery` | 目标功能驱动，边学仓库边实现功能 | “学习这个项目并增加 X 功能” |
-| `github-suite` | 搜索、分析、比较、跟踪、评估 GitHub 项目 | 开源选型、项目调研 |
-| `reddit-ai-feeds-skill` | 聚合 Reddit AI 社区动态并生成中文摘要 | AI 新闻和趋势 |
 | `claude-code-dispatch` | 向 Claude Code 分发任务 | Claude-only 后台执行 |
 | `claude-code-hooks` | Claude Code 完成通知 | Claude-only 回调 |
-
-`github-suite` 包含 `github-finder`、`github-analyzer`、`github-comparator`、`github-tracker` 和 `github-valuator`。
 
 > `web-content-learner` 已迁移到 `~/.codex/skills/web-content-learner/` 作为唯一主线，本仓库不再维护旧副本。
 
@@ -54,6 +51,7 @@ python3 /Users/qingshan/.codex/skills/.system/skill-creator/scripts/quick_valida
 
 ## 近期变更记录
 
+- **2026-12-29**：卸载已停用的 `github-suite`（含 `github-analyzer`/`comparator`/`finder`/`tracker`/`valuator`）、`gsd-2`、`reddit-ai-feeds-skill`（含软链、Codex 旧物理拷贝及本仓源码）；新增 `guoxue-extractor` 并压缩保留技能 `description`。
 - **2026-11-27**：完整归档 `reddit-ai-feeds-skill` 可运行脚本与参考文档；完成 `web-content-learner` 迁出至 `~/.codex/skills/web-content-learner/`。
 
 ## License
